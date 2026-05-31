@@ -1,5 +1,5 @@
 {
-  "name": "mikro-orm-check-constraint-roundtrip-repro",
+  "name": "mikro-orm-check-reformatting-roundtrip-repro",
   "private": true,
   "license": "MIT",
   "scripts": {

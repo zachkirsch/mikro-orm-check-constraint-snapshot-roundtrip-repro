@@ -13,22 +13,17 @@ void (async () => {
   console.log("=== schema:update against an in-sync database (expected: empty) ===\n");
   console.log(sql || "(empty)");
 
-  // Why: introspection reads the CHECK definitions back differently than the
-  // metadata that just created them.
+  // Show how introspection reads the check(s) back.
   const introspected = await DatabaseSchema.create(
     orm.em.getConnection(),
     orm.em.getPlatform(),
     orm.config,
   );
-  const widget = introspected.getTable("widget")!;
-  console.log("\n=== how introspection reads the checks back ===\n");
-  for (const check of widget.getChecks()) {
+  const table = introspected.getTable("widget")!;
+  console.log("\n=== introspected checks ===");
+  for (const check of table.getChecks()) {
     console.log(`${check.name}: ${check.expression}`);
   }
-  const data = widget.getColumns().find((c) => c.name === "data")!;
-  console.log(
-    `\ncolumn "data": mappedType=${data.mappedType?.constructor.name}, enumItems=${JSON.stringify(data.enumItems)}`,
-  );
 
   await orm.close();
 })();
